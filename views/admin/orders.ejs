@@ -1,0 +1,71 @@
+<%- include('../partials/header') %>
+<div class="max-w-7xl mx-auto p-8">
+    <div class="flex justify-between items-center mb-10">
+        <h1 class="text-4xl font-black italic uppercase">Dispatch <span class="text-red-600">Center</span></h1>
+        <a href="/admin/dashboard" class="text-slate-500 font-bold hover:text-white transition text-xs uppercase tracking-widest border border-slate-700 px-4 py-2 rounded-xl">Inventory</a>
+    </div>
+
+    <div class="space-y-6">
+        <% if(orders.length > 0) { %>
+            <% orders.forEach(order => { %>
+                <div class="bg-slate-800 border border-slate-700 rounded-[2.5rem] p-8 flex flex-col lg:flex-row gap-10">
+                    <div class="flex-1">
+                        <span class="text-[10px] font-black text-red-500 uppercase tracking-widest">Order #<%= order.orderId %></span>
+                        <h3 class="text-2xl font-black mb-4 uppercase"><%= order.customerName %></h3>
+                        <div class="bg-slate-900/50 p-6 rounded-3xl border border-slate-700/50">
+                            <p class="text-slate-400 text-sm font-bold uppercase tracking-widest mb-2">Shipping To:</p>
+                            <p class="text-white"><%= order.shippingAddress.street %></p>
+                            <p class="text-white font-bold"><%= order.shippingAddress.city %> - <%= order.shippingAddress.pincode %></p>
+                            <p class="text-red-500 font-bold mt-3">📞 <%= order.shippingAddress.phone %></p>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm font-bold uppercase tracking-widest mb-4">Cart Items:</p>
+                            <ul class="space-y-2">
+                                <% order.items.forEach(item => { %>
+                                    <li class="flex justify-between bg-slate-900 p-3 rounded-xl border border-slate-700">
+                                        <span class="font-bold"><%= item.name %></span>
+                                        <span class="text-slate-500 text-xs italic">x<%= item.quantity %></span>
+                                    </li>
+                                <% }) %>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-6 pt-6 border-t border-slate-700 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-500 font-bold uppercase">Current Status</p>
+                                <span class="text-xl font-black text-red-600 italic uppercase"><%= order.status %></span>
+                            </div>
+                            <select onchange="updateStatus('<%= order.orderId %>', this.value)" class="bg-slate-900 border border-slate-700 p-3 rounded-xl outline-none focus:ring-2 focus:ring-red-600 text-xs font-bold text-white">
+                                <option value="" disabled selected>Change Status</option>
+                                <option value="Confirmed">Confirm Order</option>
+                                <option value="Shipped">Mark Shipped</option>
+                                <option value="Out for Delivery">Out for Delivery</option>
+                                <option value="Delivered">Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="text-center py-20 text-slate-500 font-bold uppercase italic border border-dashed border-slate-700 rounded-3xl">No live dispatches currently.</div>
+        <% } %>
+    </div>
+</div>
+
+<script>
+async function updateStatus(orderId, newStatus) {
+    const res = await fetch('/admin/update-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId, status: newStatus })
+    });
+    if(res.ok) {
+        alert("🚀 Shipping Status Updated!");
+        location.reload();
+    }
+}
+</script>
+<%- include('../partials/footer') %>

@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+<div class="max-w-5xl mx-auto p-8">
+    <h2 class="text-4xl font-black italic mb-10 uppercase">Order <span class="text-red-600">History</span></h2>
+
+    <% if(orders.length > 0) { %>
+        <div class="grid gap-6">
+            <% orders.forEach(order => { %>
+                <div class="bg-slate-800 border border-slate-700 p-8 rounded-[2.5rem] shadow-xl">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Order #<%= order.orderId %></span>
+                            <h3 class="text-xs font-bold text-slate-400 mt-1"><%= new Date(order.createdAt).toDateString() %></h3>
+                        </div>
+                        <div class="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm 
+                        <%= order.status === 'Delivered' ? 'bg-green-600/20 text-green-500' : 'bg-red-600/20 text-red-500' %>">
+                            ● <%= order.status %>
+                        </div>
+                    </div>
+
+                    <div class="border-y border-slate-700 py-6 my-6 space-y-2">
+                        <% order.items.forEach(item => { %>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-300 font-medium"><%= item.name %> <span class="text-slate-600 italic">x<%= item.quantity %></span></span>
+                                <span class="font-bold">₹<%= item.price %></span>
+                            </div>
+                        <% }) %>
+                    </div>
+
+                    <div class="flex justify-between items-end">
+                        <div class="text-[10px] text-slate-500 font-bold uppercase">
+                            Shipping to: <%= order.shippingAddress.city %>
+                        </div>
+                        <div class="text-2xl font-black text-white italic">₹<%= order.totalPrice %></div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    <% } else { %>
+        <p class="text-center text-slate-500 font-bold py-20">No orders logged yet.</p>
+    <% } %>
+</div>
+<%- include('../partials/footer') %>

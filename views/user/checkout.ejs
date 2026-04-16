@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<div class="max-w-3xl mx-auto p-10 bg-slate-800 rounded-[3rem] mt-10 border border-slate-700">
+    <h2 class="text-3xl font-black italic mb-8 uppercase text-center">Review <span class="text-red-600">Order</span></h2>
+    
+    <div class="bg-slate-900 p-6 rounded-3xl mb-8 border border-slate-700">
+        <p class="text-[10px] font-black text-red-500 uppercase tracking-widest mb-2">Shipping to your default address:</p>
+        <p class="font-bold text-lg"><%= user.address.street %></p>
+        <p class="text-slate-400"><%= user.address.city %>, <%= user.address.pincode %></p>
+        <p class="text-slate-400 italic">Contact: <%= user.address.phone %></p>
+    </div>
+
+    <div class="border-t border-slate-700 pt-6">
+        <div class="flex justify-between text-2xl font-black mb-8 italic">
+            <span>ORDER TOTAL</span>
+            <span class="text-red-600">₹<%= total %></span>
+        </div>
+        <form action="/place-order" method="POST">
+            <button class="w-full bg-red-600 py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-red-700 transition shadow-2xl">Confirm & Ship Now</button>
+        </form>
+    </div>
+</div>
+<%- include('../partials/footer') %>
