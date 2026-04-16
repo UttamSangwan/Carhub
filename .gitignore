@@ -1,0 +1,26 @@
+# --- OS Metadata ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Environment/Secrets ---
+.env
+.venv/
+env/
+venv/
+*.log
+*.sqlite
+
+# --- Programming Languages ---
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+build/
+
+# --- Large Data Files (Commonly ignored to save space) ---
+*.csv
+*.json
+*.zip
+*.tar.gz
+*.exe
